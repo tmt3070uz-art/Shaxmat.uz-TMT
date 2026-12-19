@@ -134,12 +134,14 @@ body.onl #emb{display:block}
 <div id="b"></div>
 <div id="bt"><button id="rs">Qaytadan boshlash</button><button id="mb">Menyu</button><button id="emb">💬</button></div>
 <div id="inf"></div>
+<div class="mi cnt" style="text-align:center"></div>
 <video id="vd" playsinline webkit-playsinline preload="auto"></video>
 <video id="vd2" playsinline webkit-playsinline muted preload="auto"></video>
 <div id="mn"><div class="mc"><div class="mt">♟︎ Shaxmat.Uz</div>
 <div id="m1"><button data-a="bot">🤖 Bot bilan</button><button data-a="online">🌐 Online (ID orqali)</button><button data-a="two">👥 1 telefonda 2 kishi</button><button id="mcb" data-a="go" class="g" style="display:none">▶ Davom etish</button></div>
 <div id="m2" style="display:none"><div class="ms">Qiyinlik darajasi</div><button data-d="1">😊 Oson</button><button data-d="2">😐 O'rtacha</button><button data-d="3">😈 Qiyin</button><button data-a="back" class="g">← Orqaga</button></div>
 <div id="m3" style="display:none"><div class="ms">Ismingiz (nik)</div><input id="nick" maxlength="16" placeholder="16 belgigacha" autocomplete="off"><button data-a="rand" id="brand">🎲 Tasodifiy o'yinchi</button><button data-a="cancel" id="bcancel" class="g" style="display:none">✖ Qidirishni bekor qilish</button><div class="ms">Sizning ID ingiz</div><div id="myid">...</div><button data-a="copy" class="g">📋 Nusxalash</button><div class="ms">Yoki do'stingizning ID si</div><input id="pid" maxlength="8" placeholder="ID" autocomplete="off" autocapitalize="characters"><button data-a="join">🔗 Ulanish</button><div id="ost"></div><button data-a="retry" class="g">🔄 Qayta urinish</button><button data-a="back" class="g">← Orqaga</button></div>
+<div class="mi cnt"></div>
 <div class="mi">Bot bilan 3 o'yin: 2 marta oq, 1 marta qora bilan o'ynaysiz</div></div></div>
 <div id="ov"><div id="sc"><div id="ha">HAAAA!!!</div><div id="tx"></div><div id="at" class="pz"></div><div id="v1" class="pz h1"></div><div id="v2" class="pz h2"></div><div id="sl"></div><div id="hd">🖐️</div><div id="am">🚑</div><div id="cr"></div></div></div>
 <script>
@@ -491,6 +493,18 @@ e.style.left=(r.left+r.width/2+(Math.random()-.5)*r.width*.5)+'px';
 e.style.top=(mine?r.bottom-r.height*.22:r.top+r.height*.05)+'px';
 e.style.setProperty('--dy',((mine?-1:1)*r.height*.18)+'px');
 document.body.appendChild(e);setTimeout(()=>e.remove(),2700)}
+const CA='https://countapi.mileshilliard.com/api/v1/';
+let TOT='—',ONL='—',lastB=0;
+const cj=async u=>{try{const r=await fetch(CA+u,{cache:'no-store'}),j=await r.json(),v=+j.value;return isNaN(v)?null:v}catch(e){return null}};
+function cshow(){document.querySelectorAll('.cnt').forEach(e=>e.textContent='👥 Jami: '+TOT+' qurilma · 🟢 Hozir online: '+ONL)}
+async function ctot(){let seen;try{seen=localStorage.getItem('shx_seen')}catch(e){}
+let v;if(seen)v=await cj('get/shaxmatuz_total');else{v=await cj('hit/shaxmatuz_total');if(v!==null)try{localStorage.setItem('shx_seen','1')}catch(e){}}
+if(v!==null)TOT=v;cshow()}
+async function onl(ping){const b=Math.floor(Date.now()/18e4);if(ping)await cj('hit/shaxmatuz_on'+b);
+const a=await cj('get/shaxmatuz_on'+b),q=await cj('get/shaxmatuz_on'+(b-1));
+if(a!==null||q!==null){ONL=Math.max(a||0,q||0,1)}cshow()}
+function tick(){const b=Math.floor(Date.now()/18e4),pg=!document.hidden&&b!==lastB;if(pg)lastB=b;onl(pg)}
+cshow();ctot();tick();setInterval(tick,30000);
 init();showMenu();
 </script>
 </body>
